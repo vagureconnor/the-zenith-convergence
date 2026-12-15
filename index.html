@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ZENITH CONVERGENCE</title>
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=inter:300,400,500|noto-serif-sc:300,400" rel="stylesheet">
+
+<style>
+:root {
+--bg-base: #000000;
+--text-pure: #ffffff;
+--text-macro: #555555;
+--text-micro: #1a1a1a;
+
+/* 更新高级第三方字体变量，兼顾原生系统降级 */
+--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+--font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+--glass-bg: rgba(255, 255, 255, 0.015);
+--glass-border: rgba(255, 255, 255, 0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0;}
+
+body {
+background-color: var(--bg-base);
+color: var(--text-pure);
+font-family: var(--font-sans);
+height: 100vh; width: 100vw; overflow: hidden;
+display: flex; flex-direction: column;
+justify-content: space-between; align-items: center;
+position: relative;
+}
+
+/* 全向散射慢速演化群星画布 */
+#starfield {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+z-index: 0; pointer-events: none;
+}
+
+/* 顶部控制台 */
+header {
+margin-top: 40px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 18px 40px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 80px;
+backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+position: relative;
+z-index: 10;
+}
+
+.header-block {
+display: flex;
+align-items: center;
+}
+
+/* 带有三维流光光学拖影的高级感标题 */
+.brand {
+font-family: var(--font-sans); font-size: 15px; font-weight: 300; letter-spacing: 8px; text-transform: uppercase;
+white-space: nowrap;
+text-shadow:
+0 0 6px rgba(255, 255, 255, 0.7),
+-4px 0 10px rgba(255, 255, 255, 0.4),
+4px 0 10px rgba(255, 255, 255, 0.4);
+opacity: 0.95;
+}
+
+/* 核心无级时间控制面板 */
+.shuttle-panel {
+display: flex; align-items: center; gap: 15px;
+font-size: 14px; color: var(--text-macro); letter-spacing: 1.5px;
+}
+
+.shuttle-btn-left,.reset-icon-btn {
+width: 24px; height: 24px;
+display: flex; align-items: center; justify-content: center;
+}
+
+.shuttle-panel input[type="range"] {
+-webkit-appearance: none; width: 120px; height: 1px;
+background: rgba(255, 255, 255, 0.12); outline: none; cursor: ew-resize;
+}
+
+.shuttle-panel input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: #ffffff;
+cursor: ew-resize;
+box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shuttle-panel input[type="range"]::-webkit-slider-thumb:hover {
+transform: scale(1.25);
+}
+
+.reset-icon-btn {
+cursor: pointer; border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.04);
+transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+fill: var(--text-macro);
+}
+.reset-icon-btn:hover {
+fill: #ffffff; border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.02);
+}
+
+/* 右侧发光遥测控制流 */
+.telemetry-container {
+display: flex; align-items: center; gap: 30px;
+}
+
+.telemetry-block {
+display: flex; flex-direction: column; gap: 4px; text-align: left;
+font-family: var(--font-mono);
+font-size: 12px; color: rgba(255, 255, 255, 0.85);
+letter-spacing: 1px;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+.telemetry-line { white-space: nowrap;}
+
+/* 全局独立右下角悬浮触发按钮 */
+.help-trigger {
+position: fixed;
+bottom: 40px;
+right: 40px;
+z-index: 100;
+font-size: 13px; cursor: pointer; color: rgba(255, 255, 255, 0.6);
+transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%;
+background: rgba(0, 0, 0, 0.2);
+backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.help-trigger:hover {
+color: var(--text-pure);
+border-color: rgba(255, 255, 255, 0.4);
+background: rgba(255, 255, 255, 0.05);
+transform: scale(1.05);
+}
+
+/* 核心舞台视口层 */
+.stage-container {
+position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+z-index: 1; pointer-events: none;
+}
+
+/* 物理缓动轮盘 */
+.celestial-entity {
+position: absolute; left: 50%; top: 50%; width: 100%; max-width: 1200px;
+text-align: center; display: flex; flex-direction: column; align-items: center;
+transform-origin: center center;
+transition:
+transform 1.4s cubic-bezier(0.25, 1, 0.4, 1),
+opacity 1.4s cubic-bezier(0.25, 1, 0.4, 1),
+filter 1.4s cubic-bezier(0.25, 1, 0.4, 1);
+will-change: transform, opacity, filter;
+}
+
+.star-name {
+font-family: var(--font-serif); font-size: 86px; font-weight: 300; letter-spacing: 14px; margin-bottom: 8px;
+}
+
+/* 全新高级感多维度物理遥测面板 */
+.star-meta-container {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 24px;
+font-family: var(--font-sans);
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 30px;
+padding: 6px 16px;
+background: rgba(255, 255, 255, 0.02);
+border-radius: 30px;
+border: 1px solid rgba(255, 255, 255, 0.03);
+box-shadow: inset 0 1px 10px rgba(255, 255, 255, 0.01);
+}
+.meta-item {
+display: inline-flex;
+align-items: center;
+}
+.meta-label {
+color: var(--text-macro);
+font-size: 9px;
+margin-right: 6px;
+font-weight: 400;
+}
+.meta-value {
+color: rgba(255, 255, 255, 0.85);
+font-weight: 400;
+}
+.meta-divider {
+color: rgba(255, 255, 255, 0.08);
+font-weight: 200;
+}
+
+/* 打破截断，拥抱优雅的多行自适应文本 */
+.history-narrative {
+font-family: var(--font-serif); font-size: 15px; font-weight: 300; color: var(--text-macro);
+width: 100%; max-width: 850px; letter-spacing: 2.5px;
+white-space: normal;
+text-align: center;
+line-height: 2.0;
+min-height: 4em; /* 预留打字机高度防止视图发生高度抖动 */
+opacity: 0;
+transition: opacity 0.5s ease;
+}
+
+/* 视口高度提升至黄金分割点 -62% */
+.pos-primary {
+top: 50%; transform: translate3d(-50%, -62%, 0) scale(1); opacity: 1; filter: blur(0px); z-index: 5;
+visibility: visible;
+}
+.pos-primary.history-narrative { color: rgba(255, 255, 255, 0.85); opacity: 1;}
+
+/* 次顺位天体：稳定在下方 250px 轨道，加大主次天体间距 */
+.pos-secondary {
+top: 50%; transform: translate3d(-50%, calc(-62% + 250px), 0) scale(0.70);
+opacity: 0.45; filter: blur(1.5px); z-index: 2;
+visibility: visible;
+}
+
+/* 处于底部的隐藏天体 */
+.pos-hidden {
+top: 50%; transform: translate3d(-50%, calc(190px), 0) scale(0.4); opacity: 0; filter: blur(20px); z-index: 1;
+visibility: hidden;
+}
+
+/* 让离场天体在中心原位平滑淡出退焦 */
+.pos-hidden-top {
+top: 50%;
+transform: translate3d(-50%, -62%, 0) scale(0.85);
+opacity: 0;
+filter: blur(20px);
+z-index: 1;
+visibility: hidden;
+}
+
+/* 高对比度文学化说明弹出窗口层 */
+.modal-overlay {
+position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+z-index: 100; display: flex; align-items: center; justify-content: center;
+opacity: 0; pointer-events: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto;}
+
+.modal-content {
+background: rgba(10, 10, 10, 0.85); border: 1px solid var(--glass-border);
+border-radius: 24px; padding: 50px 40px; max-width: 600px; width: 90%; text-align: center;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+max-height: 82vh; overflow-y: auto;
+}
+.modal-content h2 { font-family: var(--font-sans); font-size: 15px; letter-spacing: 6px; margin-bottom: 30px; font-weight: 400; color: #fff; text-transform: uppercase;}
+.modal-content p {
+font-family: var(--font-serif); font-size: 14px; color: rgba(255, 255, 255, 0.82);
+line-height: 2.1; letter-spacing: 1.5px; margin-bottom: 20px; text-align: justify;
+}
+
+.modal-close {
+margin-top: 25px; background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-pure); padding: 9px 28px; border-radius: 20px; cursor: pointer; font-size: 11px; letter-spacing: 2px; transition: all 0.3s;
+}
+.modal-close:hover { background: #fff; color: #000;}
+
+footer {
+margin-bottom: 40px; font-size: 11px; font-weight: 300; letter-spacing: 5px;
+color: rgba(255, 255, 255, 0.75); text-shadow: 0 0 8px rgba(255, 255, 255, 0.15); z-index: 10;
+}
+
+/* 移动端弹性自重组 */
+@media (max-width: 768px) {
+header {
+width: calc(100% - 32px); padding: 16px 22px; margin-top: 20px;
+flex-direction: column; gap: 14px; border-radius: 16px;
+background: var(--glass-bg);
+}
+.brand { font-size: 12px; letter-spacing: 5px; color: var(--text-pure);}
+
+.shuttle-panel input[type="range"] {
+width: 200px;
+height: 24px;
+touch-action: none;
+-webkit-appearance: none;
+background: transparent;
+}
+
+.shuttle-panel input[type="range"]::-webkit-slider-runnable-track {
+height: 1px;
+background: rgba(255, 255, 255, 0.2);
+}
+
+.shuttle-panel input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: #ffffff;
+cursor: pointer;
+margin-top: -8px;
+box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.shuttle-panel input[type="range"]::-moz-range-thumb {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: #ffffff;
+cursor: pointer;
+border: none;
+}
+
+.telemetry-container { flex-direction: column; gap: 10px;}
+.telemetry-block { text-align: center; font-size: 11px; gap: 3px; color: rgba(255, 255, 255, 0.85);}
+
+.help-trigger {
+bottom: 25px; right: 25px;
+width: 38px; height: 38px; font-size: 15px;
+background: rgba(15, 15, 15, 0.7);
+border-color: rgba(255, 255, 255, 0.25);
+color: #fff;
+}
+
+.star-name { font-size: 46px; letter-spacing: 6px; margin-bottom: 10px; color: var(--text-pure);}
+
+/* 移动端星空面板自适应紧凑排版 */
+.star-meta-container {
+gap: 12px;
+padding: 4px 12px;
+margin-bottom: 20px;
+font-size: 10px;
+letter-spacing: 1px;
+}
+.meta-label { margin-right: 2px; font-size: 8px;}
+
+.history-narrative {
+font-size: 13px; max-width: 88%;
+line-height: 1.8;
+min-height: 5.5em; /* 确保移动端换行时不会把UI组件挤出安全区 */
+}
+
+.modal-content {
+padding: 24px 20px;
+width: 94%;
+max-height: 92vh;
+}
+.modal-content h2 { margin-bottom: 15px;}
+.modal-content p {
+font-size: 12.5px;
+line-height: 1.8;
+margin-bottom: 12px;
+}
+.modal-close { margin-top: 15px;}
+footer { margin-bottom: 25px; color: rgba(255, 255, 255, 0.75);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<header>
+<div class="header-block">
+<div class="brand">THE ZENITH CONVERGENCE</div>
+</div>
+
+<div class="header-block">
+<div class="shuttle-panel">
+<div class="shuttle-btn-left">
+<svg viewBox="0 0 24 24" width="15" height="15" fill="var(--text-macro)">
+<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+</svg>
+</div>
+<input type="range" id="shuttle-slider" min="-100" max="100" value="0">
+<div class="reset-icon-btn" id="reset-btn" title="重置时间">
+<svg viewBox="0 0 24 24" width="13" height="13">
+<path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+</svg>
+</div>
+</div>
+</div>
+
+<div class="header-block telemetry-container">
+<div class="telemetry-block">
+<div class="telemetry-line" id="hud-geo">00.0000°N · 00.0000°E</div>
+<div class="telemetry-line" id="hud-time">0000-00-00 00:00:00 UTC</div>
+</div>
+</div>
+</header>
+
+<div class="help-trigger" onclick="toggleModal(true)">?</div>
+
+<div class="stage-container" id="stage"></div>
+
+<footer>@CC</footer>
+
+<div id="help-modal" class="modal-overlay" onclick="toggleModal(false)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<h2>THE ZENITH CONVERGENCE</h2>
+<p>欢迎你，旅行者。这是一个能帮你找到此刻正悬在头顶那颗天体的小程序。它会获取你的经纬度与当前的精确时间，然后为你算出一片只属于你的星空。</p>
+<p>屏幕正中央那个醒目的名字，就是当下离你天顶最近的天体。紧随其后的一行小字里，依次陈列着它的中英文名称、它与地球之间以光年为尺度的遥远距离，以及此刻它偏离你正上方的夹角。而在它下方，那个略显模糊的名字，是距离你稍远，也许会在下一刻与你相遇的那一颗。</p>
+<p>如果你好奇过去或未来的头顶是怎样一片星空，可以拨动顶部的那个时间滑块——向左是过去，向右是未来。你会发现，随着指尖的滑动，群星的位置与信息也在悄然流转，每颗天体的距离和夹角都在实时更替。想回到此刻也很简单，只需点击重置按钮，时钟就会立刻带你回到现在的这一秒。</p>
+<p>天体下方的那段文字，讲述的是抵达你眼中的这束星光出发那一刻，地球上正在发生的故事。希望在这个孤独的星球上，你能感受到来自遥远宇宙的一点陪伴。</p>
+<button class="modal-close" onclick="toggleModal(false)">RETURN</button>
+</div>
+</div>
+
+<script>
+// 慢速全向粒子流体系统
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let starCluster = [];
+
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+starCluster = Array.from({ length: 40}, () => createParticle(true));
+}
+
+function createParticle(randomizeAge = false) {
+const moveAngle = Math.random() * Math.PI * 2;
+const velocity = Math.random() * 0.22 + 0.08;
+
+return {
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height,
+vx: Math.cos(moveAngle) * velocity,
+vy: Math.sin(moveAngle) * velocity,
+age: randomizeAge? Math.random() * 1400: 0,
+maxAge: Math.random() * 1200 + 1000,
+maxRadius: Math.random() * 140 + 40,
+baseAlpha: Math.random() * 0.26 + 0.04
+};
+}
+
+function drawEvolvingStars() {
+let nebula = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 10, canvas.width/2, canvas.height/2, canvas.width);
+nebula.addColorStop(0, '#050712'); nebula.addColorStop(1, '#000000');
+ctx.fillStyle = nebula; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+ctx.globalCompositeOperation = 'screen';
+
+starCluster.forEach((p, idx) => {
+p.age += 1;
+let progress = p.age / p.maxAge;
+
+if (progress > 1) {
+starCluster[idx] = createParticle(false);
+return;
+}
+
+p.x += p.vx; p.y += p.vy;
+
+if (p.x < -200) p.x = canvas.width + 200;
+if (p.x > canvas.width + 200) p.x = -200;
+if (p.y < -200) p.y = canvas.height + 200;
+if (p.y > canvas.height + 200) p.y = -200;
+
+let currentRadius = 0.5 + Math.pow(progress, 6) * p.maxRadius;
+let alphaFactor = Math.sin(progress * Math.PI);
+let currentAlpha = p.baseAlpha * alphaFactor;
+
+let grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, currentRadius);
+grad.addColorStop(0, `rgba(255, 255, 255, ${currentAlpha})`);
+grad.addColorStop(0.4, `rgba(228, 238, 255, ${currentAlpha * 0.4})`);
+grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+ctx.fillStyle = grad;
+ctx.beginPath(); ctx.arc(p.x, p.y, currentRadius, 0, Math.PI*2); ctx.fill();
+});
+
+ctx.globalCompositeOperation = 'source-over';
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// 星历库
+const starCatalog = [
+        { id: "vega", name: "织女星", eng: "Vega", distance: 25, ra: 18.62, dec: 38.78, context: "当那束光出发时，维基百科在互联网上正式上线，人类开始用开源的代码共同编纂一部永不完结的百科全书。" },
+        { id: "arcturus", name: "大角星", eng: "Arcturus", distance: 37, ra: 14.26, dec: 19.17, context: "当那束光出发时，蒂姆·伯纳斯-李递交了关于万维网的最初提案，全球信息互联的宏伟序幕悄然拉开。" },
+        { id: "capella", name: "五车二", eng: "Capella", distance: 43, ra: 5.27, dec: 46.00, context: "当那束光出发时，ARPANET全面切换到TCP/IP协议，现代互联网的真正基石在无声中奠定。" },
+        { id: "sirius", name: "天狼星", eng: "Sirius A", distance: 8.6, ra: 6.75, dec: -16.72, context: "当那束光出发时，人类首次探测到双中子星合并的引力波，为广义相对论写下了最震撼的注脚。" },
+        { id: "deneb", name: "天津四", eng: "Deneb", distance: 2600, ra: 20.69, dec: 45.28, context: "当那束光出发时，古希腊哲学家毕达哥拉斯正漫步在萨摩斯岛的星空下，试图用数字与几何解开宇宙的谜题。" },
+        { id: "altair", name: "河鼓二", eng: "Altair", distance: 16.7, ra: 19.84, dec: 8.87, context: "当那束光出发时，中本聪在比特币的创世区块中留下了泰晤士报的头条，去中心化的数字火种悄然点燃。" },
+        { id: "proxima", name: "比邻星", eng: "Proxima Centauri", distance: 4.2, ra: 14.49, dec: -62.68, context: "当那束光出发时，詹姆斯·韦布空间望远镜成功发射升空，人类首次窥见宇宙最深处的婴儿剪影。" },
+        { id: "betelgeuse", name: "参宿四", eng: "Betelgeuse", distance: 548, ra: 5.92, dec: 7.41, context: "当那束光出发时，波提切利正在佛罗伦萨的画布上绘制《春》，用画笔唤醒了沉睡千年的古典美学。" },
+        { id: "rigel", name: "参宿七", eng: "Rigel", distance: 860, ra: 5.24, dec: -8.2, context: "当那束光出发时，南宋诗人陆游正退居山阴故里，在风雨中写下'位卑未敢忘忧国'的千古绝唱。" },
+        { id: "canopus", name: "老人星", eng: "Canopus", distance: 310, ra: 6.4, dec: -52.7, context: "当那束光出发时，莱布尼茨在汉诺威溘然长逝，他与牛顿关于微积分的世纪争论化作了数学史上的丰碑。" },
+        { id: "alpha_centauri", name: "南门二", eng: "Alpha Centauri A", distance: 4.37, ra: 14.66, dec: -60.83, context: "当那束光出发时，东京奥运会的圣火在空荡的看台前孤独燃烧，人类在疫情重压下依然证明着生命的坚韧。" },
+        { id: "antares", name: "心宿二", eng: "Antares", distance: 550, ra: 16.49, dec: -26.43, context: "当那束光出发时，波提切利正挥舞画笔在佛罗伦萨的画布上绘制《维纳斯的诞生》，唤醒了古典美学。" },
+        { id: "spica", name: "角宿一", eng: "Spica", distance: 250, ra: 13.42, dec: -11.16, context: "当那束光出发时，北美十三州的代表们在费城签署了《独立宣言》，一个崭新国家的蓝图在烛光中徐徐展开。" },
+        { id: "pollux", name: "北河三", eng: "Pollux", distance: 34, ra: 7.76, dec: 28.03, context: "当那束光出发时，欧洲各国在马斯特里赫特签下条约，欧盟的蓝图在无数次握手与拥抱中悄然诞生。" },
+        { id: "fomalhaut", name: "北落师门", eng: "Fomalhaut", distance: 25, ra: 22.96, dec: -29.62, context: "当那束光出发时，两座高塔在纽约的晨雾中轰然倒下，整个世界从此进入了截然不同的时代。" },
+        { id: "aldebaran", name: "毕宿五", eng: "Aldebaran", distance: 65, ra: 4.6, dec: 16.51, context: "当那束光出发时，加加林乘坐东方一号冲出大气层，人类第一次从太空中看到了地球那蔚蓝色的弧线。" },
+        { id: "regulus", name: "轩辕十四", eng: "Regulus", distance: 79, ra: 10.14, dec: 11.97, context: "当那束光出发时，杜鲁门主义的出台正式拉开了冷战铁幕的序幕，世界格局被彻底重塑。" },
+        { id: "castor", name: "北河二", eng: "Castor", distance: 51, ra: 7.58, dec: 31.89, context: "当那束光出发时，阿波罗与联盟号在太空中完成历史性的对接，冷战的坚冰在浩瀚星海中融化出和平的露水。" },
+        { id: "bellatrix", name: "参宿五", eng: "Bellatrix", distance: 250, ra: 5.42, dec: 6.35, context: "当那束光出发时，亚当·斯密发表了《国富论》，看不见的手开始拨动全球贸易的齿轮，现代经济学由此破晓。" },
+        { id: "alnilam", name: "参宿二", eng: "Alnilam", distance: 2000, ra: 5.6, dec: -1.2, context: "当那束光出发时，罗马城还在台伯河畔的沼泽中沉睡，罗慕路斯兄弟的传说尚未写就，一座未来帝国的种子刚刚萌芽。" },
+        { id: "alnitak", name: "参宿一", eng: "Alnitak", distance: 1200, ra: 5.68, dec: -1.94, context: "当那束光出发时，阿拔斯王朝的学者们在巴格达的智慧之宫翻译着古希腊典籍，点亮了中世纪的科学之光。" },
+        { id: "mintaka", name: "参宿三", eng: "Mintaka", distance: 1200, ra: 5.53, dec: -0.3, context: "当那束光出发时，查理曼大帝在罗马被加冕为皇帝，欧洲在经历了漫长的黑暗时代后迎来了一丝秩序的曙光。" },
+        { id: "saiph", name: "参宿六", eng: "Saiph", distance: 650, ra: 5.8, dec: -9.67, context: "当那束光出发时，黑死病正在席卷欧洲大陆，薄伽丘却在佛罗伦萨的乡间写下了《十日谈》对抗绝望。" },
+        { id: "mirach", name: "奎宿九", eng: "Mirach", distance: 197, ra: 1.16, dec: 35.62, context: "当那束光出发时，门德尔松重新指挥演出了巴赫的《马太受难曲》，浪漫主义的春风拂过了欧洲的艺术殿堂。" },
+        { id: "algol", name: "大陵五", eng: "Algol", distance: 93, ra: 3.14, dec: 40.96, context: "当那束光出发时，罗斯福正推行新政试图拯救大萧条中的美国，而希特勒在德国攫取了权力，世界正滑向深渊。" },
+        { id: "dubhe", name: "天枢", eng: "Dubhe", distance: 124, ra: 11.06, dec: 61.75, context: "当那束光出发时，居里夫妇正从成吨的沥青铀矿中提炼出那抹幽蓝的镭之光，推开了原子时代的大门。" },
+        { id: "merak", name: "天璇", eng: "Merak", distance: 79, ra: 11.03, dec: 56.38, context: "当那束光出发时，爱因斯坦发表了狭义相对论，时间与空间在人类的思想中首次交织，物理学迎来了颠覆性的革命。" },
+        { id: "phecda", name: "天玑", eng: "Phecda", distance: 84, ra: 11.9, dec: 53.69, context: "当那束光出发时，清政府在庚子年的屈辱中签下了《辛丑条约》，古老的帝国在列强的铁蹄下彻底沉沦。" },
+        { id: "megrez", name: "天权", eng: "Megrez", distance: 81, ra: 12.26, dec: 57.03, context: "当那束光出发时，普朗克提出了量子假说，微观世界的幽灵悄然降临，经典物理学的晴空飘来了一朵乌云。" },
+        { id: "alioth", name: "玉衡", eng: "Alioth", distance: 81, ra: 12.9, dec: 55.96, context: "当那束光出发时，同盟会在东京成立，孙中山的革命火种正悄然播撒，一个延续两千年的帝国已摇摇欲坠。" },
+        { id: "mizar", name: "开阳", eng: "Mizar", distance: 78, ra: 13.4, dec: 54.93, context: "当那束光出发时，清政府宣布废除科举制度，延续千年的八股取士就此终结，新式学堂里传来了朗朗的读书声。" },
+        { id: "alkaid", name: "摇光", eng: "Alkaid", distance: 104, ra: 13.79, dec: 49.31, context: "当那束光出发时，爱因斯坦发表了光电效应论文，为量子力学奠定了坚实的基石，彻底改变了人类对光的认知。" },
+        { id: "procyon", name: "南河三", eng: "Procyon", distance: 11.5, ra: 7.66, dec: 5.22, context: "当那束光出发时，人类刚刚学会用CRISPR基因剪刀编辑生命的密码，从此改写自身命运不再是幻想。" },
+        { id: "achernar", name: "水委一", eng: "Achernar", distance: 139, ra: 1.63, dec: -57.24, context: "当那束光出发时，梵高在阿尔勒的星空下挥动画笔，画出了他心中最狂野、最绚烂的星月夜漩涡。" },
+        { id: "hadar", name: "马腹一", eng: "Hadar", distance: 390, ra: 14.06, dec: -60.37, context: "当那束光出发时，明朝的郑和正率领庞大舰队驶向西洋，风帆遮天蔽日，那是大航海时代前最壮丽的远航。" },
+        { id: "acrux", name: "十字架二", eng: "Acrux", distance: 320, ra: 12.44, dec: -63.1, context: "当那束光出发时，牛顿正在伦敦的皇家学会里担任会长，主导着欧洲科学界最权威的思想风暴。" },
+        { id: "mimosa", name: "十字架三", eng: "Mimosa", distance: 280, ra: 12.8, dec: -59.69, context: "当那束光出发时，伏尔泰正用他犀利的笔触抨击着法国的专制与愚昧，启蒙运动的理性之光照亮了欧洲的长夜。" },
+        { id: "gacrux", name: "十字架一", eng: "Gacrux", distance: 88, ra: 12.52, dec: -57.11, context: "当那束光出发时，慕尼黑阴谋将捷克斯洛伐克出卖，二战的阴云已笼罩欧洲，和平的最后希望彻底破灭。" },
+        { id: "shaula", name: "尾宿八", eng: "Shaula", distance: 570, ra: 17.56, dec: -37.1, context: "当那束光出发时，古腾堡的活字印刷机正在美因茨轰鸣，文艺复兴的曙光即将借由纸张照亮整个欧洲。" },
+        { id: "sargas", name: "尾宿五", eng: "Sargas", distance: 270, ra: 17.62, dec: -42.99, context: "当那束光出发时，莫扎特在萨尔茨堡降生，一个即将用音符征服世界的音乐神童出发了他的第一声啼哭。" },
+        { id: "elnath", name: "五车五", eng: "Elnath", distance: 134, ra: 5.44, dec: 28.61, context: "当那束光出发时，特斯拉的交流电正在点亮芝加哥世博会的璀璨灯火，人类正式跨入了电气时代的辉煌大门。" },
+        { id: "miaplacidus", name: "南船五", eng: "Miaplacidus", distance: 113, ra: 9.22, dec: -69.72, context: "当那束光出发时，玻尔提出了原子结构模型，量子力学的幽灵开始在物理学的殿堂里游荡，颠覆了微观认知。" },
+        { id: "alnilam_b", name: "参宿增一", eng: "Eta Orionis", distance: 900, ra: 5.41, dec: -2.4, context: "当那束光出发时，靖康之变的铁蹄刚刚踏破了汴梁的繁华，宋室南渡的孤帆正载着半壁江山的哀愁驶向江南。" },
+        { id: "wezen", name: "弧矢一", eng: "Wezen", distance: 1800, ra: 7.14, dec: -26.39, context: "当那束光出发时，罗马帝国正经历三世纪危机，而在中国的三国大地上，诸葛亮正星落秋风五丈原。" },
+        { id: "aludra", name: "弧矢七", eng: "Aludra", distance: 2000, ra: 7.4, dec: -29.3, context: "当那束光出发时，提比略皇帝正隐居在卡普里岛的悬崖别墅中，罗马帝国在暗流涌动中维持着表面的平静。" },
+        { id: "adhara", name: "弧矢二", eng: "Adhara", distance: 430, ra: 6.98, dec: -28.97, context: "当那束光出发时，莎士比亚正在伦敦的环球剧院里排演《罗密欧与朱丽叶》，人性的爱恨情仇在舞台上永恒上演。" },
+        { id: "mirzam", name: "军市一", eng: "Mirzam", distance: 500, ra: 6.38, dec: -17.96, context: "当那束光出发时，麦哲伦的船队刚刚完成人类历史上首次环球航行，地球是圆的从此成为了无可辩驳的真理。" },
+        { id: "alphecca", name: "贯索四", eng: "Alphecca", distance: 75, ra: 15.58, dec: 26.71, context: "当那束光出发时，沃森和克里克在剑桥发现了DNA的双螺旋结构，生命的终极密码终于向人类展露了真容。" },
+        { id: "menkent", name: "库楼三", eng: "Menkent", distance: 61, ra: 14.11, dec: -36.37, context: "当那束光出发时，马丁·路德·金正在华盛顿的林肯纪念堂前，呼唤着那个关于平等与自由的伟大梦想。" },
+        { id: "alpheratz", name: "壁宿二", eng: "Alpheratz", distance: 97, ra: 0.14, dec: 29.09, context: "当那束光出发时，埃德温·哈勃刚刚证实了宇宙正在膨胀，人类的宇宙观在这一刻被无限放大。" },
+        { id: "schedar", name: "王良一", eng: "Schedar", distance: 228, ra: 0.68, dec: 56.54, context: "当那束光出发时，拿破仑的远征军正在埃及的沙漠中仰望金字塔，罗塞塔石碑的重见天日即将解开古埃及的密码。" },
+        { id: "caph", name: "王良二", eng: "Caph", distance: 54, ra: 0.15, dec: 59.15, context: "当那束光出发时，阿波罗17号的宇航员拍下了那张著名的'蓝色弹珠'，人类第一次在太空中看清了地球的容颜。" },
+        { id: "navi", name: "策", eng: "Navi", distance: 610, ra: 0.95, dec: 60.72, context: "当那束光出发时，郑和的宝船正扬帆起航驶向西洋，开启了人类大航海时代前最宏伟的远洋探索。" },
+        { id: "ruchbah", name: "阁道二", eng: "Ruchbah", distance: 99, ra: 1.43, dec: 60.24, context: "当那束光出发时，林德伯格刚刚驾驶'圣路易斯精神号'飞越大西洋，完成了人类历史上首次不间断跨洋飞行。" },
+        { id: "segin", name: "阁道三", eng: "Segin", distance: 410, ra: 1.91, dec: 63.67, context: "当那束光出发时，明朝的万历皇帝正在深宫中怠政不上朝，庞大的帝国在沉默中缓缓滑向深渊。" },
+        { id: "mirfak", name: "天船三", eng: "Mirfak", distance: 590, ra: 3.41, dec: 49.86, context: "当那束光出发时，科西莫·德·美第奇正用他庞大的财富，为佛罗伦萨的文艺复兴铺就了一条黄金之路。" },
+        { id: "hamal", name: "娄宿三", eng: "Hamal", distance: 66, ra: 2.12, dec: 23.46, context: "当那束光出发时，新中国刚刚成立不久，土地改革的春风吹过广袤的农村，亿万农民第一次拥有了自己的田地。" },
+        { id: "sheratan", name: "娄宿一", eng: "Sheratan", distance: 60, ra: 1.91, dec: 20.81, context: "当那束光出发时，披头士乐队的歌声正跨越大洋，用摇滚乐唤醒了一代年轻人的反叛与爱。" },
+        { id: "rasalgethi", name: "帝座", eng: "Rasalgethi", distance: 360, ra: 17.24, dec: 14.39, context: "当那束光出发时，牛顿正在林肯郡的乡下躲避瘟疫，那颗著名的苹果即将砸开经典力学的大门。" },
+        { id: "rasalhague", name: "候星", eng: "Rasalhague", distance: 49, ra: 17.58, dec: 12.56, context: "当那束光出发时，旅行者1号探测器正带着人类的黄金唱片驶向深空，向着未知的宇宙传递着地球的问候。" },
+        { id: "etamin", name: "天棓四", eng: "Etamin", distance: 148, ra: 17.94, dec: 51.49, context: "当那束光出发时，爱迪生正在门洛帕克的实验室里改良白炽灯，人类即将用电力驱散黑夜的漫长与恐惧。" },
+        { id: "rastaban", name: "天棓三", eng: "Rastaban", distance: 380, ra: 17.51, dec: 52.3, context: "当那束光出发时，清军的铁骑刚刚跨过山海关，大明王朝的落日余晖在战火中黯然熄灭。" },
+        { id: "thuban", name: "右枢", eng: "Thuban", distance: 310, ra: 14.07, dec: 64.38, context: "当那束光出发时，康熙大帝正与传教士们探讨着几何与天文，东西方的智慧在紫禁城中短暂交汇。" },
+        { id: "denebola", name: "五帝座一", eng: "Denebola", distance: 36, ra: 11.82, dec: 14.57, context: "当那束光出发时，哈勃太空望远镜刚刚搭乘发现号升空，人类第一次挣脱大气层的束缚看清了宇宙深处。" },
+        { id: "zubenelgenubi", name: "氐宿一", eng: "Zubenelgenubi", distance: 77, ra: 14.85, dec: -16.04, context: "当那束光出发时，新中国的五星红旗在天安门广场冉冉升起，一个古老民族迎来了涅槃重生的黎明。" },
+        { id: "zubeneschamali", name: "氐宿四", eng: "Zubeneschamali", distance: 185, ra: 15.28, dec: -9.38, context: "当那束光出发时，鸦片战争的坚船利炮轰开了清朝紧闭的大门，古老的东方帝国被迫卷入了近代化的浪潮。" },
+        { id: "unukalhai", name: "天市右垣七", eng: "Unukalhai", distance: 73, ra: 15.91, dec: 6.42, context: "当那束光出发时，人类探险家首次登上了珠穆朗玛峰的绝顶，将人类的足迹印在了地球的最高处。" },
+        { id: "kornephoros", name: "天纪二", eng: "Kornephoros", distance: 148, ra: 16.5, dec: 21.49, context: "当那束光出发时，左宗棠正抬棺出征收复新疆，用不屈的意志捍卫了中华帝国最后的西北边疆。" },
+        { id: "sabik", name: "宗正二", eng: "Sabik", distance: 88, ra: 17.17, dec: -15.73, context: "当那束光出发时，核裂变的秘密正在柏林的实验室里被悄然揭开，原子能的潘多拉魔盒即将被打开。" },
+        { id: "kaus_australis", name: "箕宿三", eng: "Kaus Australis", distance: 143, ra: 18.4, dec: -34.38, context: "当那束光出发时，喀拉喀托火山的惊天怒吼震碎了印尼的宁静，引发了人类历史上最致命的海啸之一。" },
+        { id: "nunki", name: "斗宿四", eng: "Nunki", distance: 228, ra: 18.92, dec: -26.3, context: "当那束光出发时，拿破仑的舰队正远征埃及，试图在尼罗河畔切断大英帝国通往印度的生命线。" },
+        { id: "aspidiske", name: "象限仪座α", eng: "Aspidiske", distance: 690, ra: 9.29, dec: -59.28, context: "当那束光出发时，薄伽丘正用《十日谈》嘲笑黑死病下的荒诞，用笑声对抗着席卷欧洲的死亡绝望。" },
+        { id: "algieba", name: "轩辕十二", eng: "Algieba", distance: 126, ra: 10.33, dec: 19.84, context: "当那束光出发时，义和团的呐喊正在紫禁城上空回荡，庚子年的屈辱在八国联军的铁蹄下刻入骨髓。" },
+        { id: "zosma", name: "西上相", eng: "Zosma", distance: 58, ra: 11.24, dec: 20.52, context: "当那束光出发时，阿波罗8号的宇航员正绕月飞行，拍下了那张震撼人心的'地出'照片。" },
+        { id: "chertan", name: "西次相", eng: "Chertan", distance: 165, ra: 11.81, dec: 15.43, context: "当那束光出发时，俄国农奴制的枷锁刚刚被亚历山大二世打破，数百万农奴在法律上获得了自由之身。" },
+        { id: "cor_caroli", name: "常陈一", eng: "Cor Caroli", distance: 110, ra: 12.93, dec: 38.32, context: "当那束光出发时，爱因斯坦刚刚发表了广义相对论，彻底颠覆了人类对时空的认知。" },
+        { id: "alphard", name: "星宿一", eng: "Alphard", distance: 177, ra: 9.46, dec: -8.66, context: "当那束光出发时，欧洲正经历着1848年革命的狂飙，旧有的君主秩序在民众的怒火中摇摇欲坠。" },
+        { id: "kraz", name: "轸宿四", eng: "Kraz", distance: 220, ra: 12.59, dec: -17.54, context: "当那束光出发时，拿破仑正横扫普鲁士，耶拿战役的炮声彻底击碎了腓特烈大帝留下的军事神话。" },
+        { id: "giennah", name: "轸宿一", eng: "Gienah", distance: 154, ra: 12.26, dec: -17.54, context: "当那束光出发时，明治维新的春风正吹拂日本列岛，这个封闭的岛国开始全力以赴拥抱西方工业文明。" },
+        { id: "algorab", name: "轸宿三", eng: "Algorab", distance: 87, ra: 12.5, dec: -16.52, context: "当那束光出发时，爱因斯坦致信罗斯福，原子能的潘多拉魔盒即将被恐惧与智慧共同开启。" },
+        { id: "vindemiatrix", name: "太乙", eng: "Vindemiatrix", distance: 102, ra: 13.04, dec: 10.96, context: "当那束光出发时，列宁刚刚在风雪中溘然长逝，苏联的权力交接在暗流涌动中悄然拉开帷幕。" },
+        { id: "heze", name: "角宿二", eng: "Heze", distance: 73, ra: 13.33, dec: -3.4, context: "当那束光出发时，人类终于登上了珠穆朗玛峰的绝顶，将不屈的足迹印在了地球的最高处。" },
+        { id: "auva", name: "太微左垣二", eng: "Auva", distance: 117, ra: 12.93, dec: -0.01, context: "当那束光出发时，清宣统帝溥仪的登基大典在紫禁城举行，这成为了两千年封建帝制最后的挽歌。" },
+        { id: "syrma", name: "亢宿二", eng: "Syrma", distance: 67, ra: 14.26, dec: -5.99, context: "当那束光出发时，卡斯特罗正率领游击队攻入哈瓦那，古巴的历史轨迹在革命炮火中被彻底改写。" },
+        { id: "khambalia", name: "亢宿增七", eng: "Khambalia", distance: 195, ra: 14.74, dec: -5.98, context: "当那束光出发时，达尔文正登上小猎犬号驶向加拉帕戈斯群岛，一段颠覆生命起源认知的航程就此开启。" },
+        { id: "muphrid", name: "右摄提一", eng: "Muphrid", distance: 37, ra: 13.91, dec: 18.4, context: "当那束光出发时，苏联解体后的世界正在重新排列格局，冷战结束的喜悦尚未褪去，新的不确定已悄然滋生。" },
+        { id: "izar", name: "梗河一", eng: "Izar", distance: 203, ra: 14.75, dec: 27.07, context: "当那束光出发时，贝多芬在维也纳奏响了《第九交响曲》，用欢乐颂的旋律拥抱全人类的团结与博爱。" },
+        { id: "nekkar", name: "天枪三", eng: "Nekkar", distance: 219, ra: 15.03, dec: 40.4, context: "当那束光出发时，拿破仑正与沙皇亚历山大在提尔西特的木筏上握手言和，欧洲的命运被两位帝王重新瓜分。" },
+        { id: "seginus", name: "天枪一", eng: "Seginus", distance: 87, ra: 14.53, dec: 38.31, context: "当那束光出发时，《绿野仙踪》的电影正用绚烂的色彩，为二战前夕阴霾笼罩的人们编织着童话的梦。" },
+        { id: "princeps", name: "梗河二", eng: "Princeps", distance: 230, ra: 14.67, dec: 29.26, context: "当那束光出发时，高斯正用最小二乘法计算出谷神星的轨迹，用数学的魔力在浩瀚星海中找回了丢失的星辰。" },
+        { id: "alphekka", name: "贯索四", eng: "Alphekka", distance: 75, ra: 15.58, dec: 26.71, context: "当那束光出发时，沃森和克里克发现了DNA双螺旋结构，生命的终极密码终于向人类展露了真容。" },
+        { id: "nusakan", name: "贯索三", eng: "Nusakan", distance: 112, ra: 15.46, dec: 29.11, context: "当那束光出发时，萨拉热窝的枪声引爆了第一次世界大战，旧有的帝国秩序在战火中灰飞烟灭。" },
+        { id: "zeta_herculis", name: "中山增二", eng: "Zeta Herculis", distance: 35, ra: 16.69, dec: 31.6, context: "当那束光出发时，冷战结束的曙光已经显现，柏林墙上的涂鸦见证了东西方和解的最初时刻。" },
+        { id: "sariras", name: "天市左垣九", eng: "Zeta Serpentis", distance: 76, ra: 15.77, dec: 2.08, context: "当那束光出发时，图灵正提出著名的'图灵测试'，人工智能的哲学思辨在计算机科学的黎明中悄然萌芽。" },
+        { id: "grafias", name: "房宿四", eng: "Graffias", distance: 530, ra: 16.09, dec: -19.81, context: "当那束光出发时，达芬奇正挥毫泼墨，在米兰的墙壁上留下《最后的晚餐》，定格了人性最复杂的瞬间。" },
+        { id: "dschubba", name: "房宿三", eng: "Dschubba", distance: 400, ra: 16.01, dec: -22.62, context: "当那束光出发时，努尔哈赤在宁远城下遭遇了袁崇焕的红衣大炮，后金不可战胜的神话在炮声中破灭。" },
+        { id: "pi_scorpii", name: "房宿一", eng: "Pi Scorpii", distance: 450, ra: 15.95, dec: -26.11, context: "当那束光出发时，张居正的万历新政正试图为摇摇欲坠的大明帝国续命，推行着艰难的一条鞭法改革。" },
+        { id: "wei", name: "尾宿一", eng: "Wei", distance: 65, ra: 16.84, dec: -34.29, context: "当那束光出发时，加加林刚刚冲出大气层，人类正站在冷战的巅峰，向着星辰大海出发最豪迈的宣战。" },
+        { id: "larawag", name: "尾宿二", eng: "Epsilon Scorpii", distance: 65, ra: 16.84, dec: -34.29, context: "当那束光出发时，人类正试图用柏林墙的砖块隔绝意识形态，冷战的铁幕将世界无情地撕裂为两半。" },
+        { id: "sheliak", name: "渐台二", eng: "Sheliak", distance: 960, ra: 18.83, dec: 33.36, context: "当那束光出发时，诺曼底的威廉正跨过英吉利海峡征服英格兰，彻底改写了不列颠群岛的历史轨迹。" },
+        { id: "sulafat", name: "渐台三", eng: "Sulafat", distance: 620, ra: 18.98, dec: 32.69, context: "当那束光出发时，明成祖朱棣正下令郑和打造宝船下西洋，开启了古代中国最辉煌的远洋探索时代。" },
+        { id: "albirio", name: "辇道增七", eng: "Albireo", distance: 430, ra: 19.51, dec: 27.96, context: "当那束光出发时，利玛窦正跋涉在前往北京的官道上，他行囊中的世界地图即将叩开大明帝国紧闭的宫门。" },
+        { id: "sadr", name: "天津一", eng: "Sadr", distance: 1500, ra: 20.37, dec: 40.26, context: "当那束光出发时，查士丁尼大帝正在君士坦丁堡重建圣索菲亚大教堂，拜占庭的穹顶之下罗马法正被重新编纂。" },
+        { id: "gienah_cygni", name: "天津九", eng: "Gienah Cygni", distance: 72, ra: 20.77, dec: 33.97, context: "当那束光出发时，朝鲜战争在三八线上停火，战俘们踏上归途，和平终于降临在满目疮痍的半岛。" },
+        { id: "delta_cygni", name: "天津二", eng: "Delta Cygni", distance: 165, ra: 19.75, dec: 45.13, context: "当那束光出发时，俄国农奴制的枷锁刚刚被打破，而美国正滑向那场撕裂联邦的南北战争深渊。" },
+        { id: "fawaris", name: "天津八", eng: "Fawaris", distance: 380, ra: 20.13, dec: 46.81, context: "当那束光出发时，笛卡尔的《哲学原理》正用理性的光芒驱散中世纪的迷雾，奠定了近代哲学的基石。" },
+        { id: "tarazed", name: "河鼓一", eng: "Tarazed", distance: 395, ra: 19.85, dec: 10.61, context: "当那束光出发时，伽利略正透过望远镜凝视着木星的卫星，用观测数据彻底击碎了地心说的千年神话。" },
+        { id: "alshain", name: "河鼓三", eng: "Alshain", distance: 45, ra: 19.92, dec: 6.41, context: "当那束光出发时，IBM 推出了第一台个人电脑，人类的数字时代与太空梦想在车库里的极客手中同时启航。" },
+        { id: "enif", name: "危宿三", eng: "Enif", distance: 670, ra: 21.74, dec: 9.88, context: "当那束光出发时，朱元璋正率领红巾军与陈友谅在鄱阳湖上展开生死水战，大明王朝的基业在血火中奠定。" },
+        { id: "homam", name: "雷电一", eng: "Homam", distance: 208, ra: 22.98, dec: 6.18, context: "当那束光出发时，马克思在特里尔城降生，一个即将用《共产党宣言》彻底改变人类历史进程的思想家迎来了黎明。" },
+        { id: "markab", name: "室宿一", eng: "Markab", distance: 133, ra: 23.08, dec: 15.21, context: "当那束光出发时，曾国藩派出的第一批留美幼童正怀着忐忑踏上远洋轮船，开启了古老帝国艰难的近代化探索。" },
+        { id: "scheat", name: "室宿二", eng: "Scheat", distance: 196, ra: 23.06, dec: 28.08, context: "当那束光出发时，法国七月革命的街垒正被热血染红，肖邦正用钢琴倾诉着对故国波兰的无尽哀思。" },
+        { id: "algenib", name: "壁宿一", eng: "Algenib", distance: 390, ra: 0.22, dec: 15.18, context: "当那束光出发时，哈佛学院在北美马萨诸塞的荒野中建立，播下了新大陆高等教育与思想启蒙的种子。" },
+        { id: "tiaki", name: "鹤一", eng: "Beta Gruis", distance: 177, ra: 22.71, dec: -46.88, context: "当那束光出发时，欧洲正经历着1848年革命的狂飙，旧有的君主秩序在民众的怒火中摇摇欲坠。" },
+        { id: "peacock", name: "孔雀十一", eng: "Peacock", distance: 180, ra: 20.43, dec: -56.74, context: "当那束光出发时，海王星正被人类用笔尖在星图上发现，牛顿的万有引力定律在太阳系边缘再次得到了完美验证。" },
+        { id: "alnaïr", name: "鹤鸣九", eng: "Alnair", distance: 101, ra: 22.14, dec: -46.96, context: "当那束光出发时，孙中山在北上途中溘然长逝，'革命尚未成功'的遗言成为了一个时代最沉重的叹息。" },
+        { id: "ankeet", name: "玉夫座α", eng: "Ankaa", distance: 77, ra: 0.44, dec: -42.31, context: "当那束光出发时，北约的成立标志着冷战阵营的正式确立，奥威尔的《1984》正用冷峻的笔触警示着极权主义的幽灵。" },
+        { id: "sadalsuud", name: "虚宿一", eng: "Sadalsuud", distance: 540, ra: 21.53, dec: -5.57, context: "当那束光出发时，迪亚士的船队正绕过好望角，为大航海时代撕开了一道通往东方香料群岛的裂口。" },
+        { id: "sadalmelik", name: "危宿一", eng: "Sadalmelik", distance: 520, ra: 22.1, dec: -0.32, context: "当那束光出发时，哥伦布在巴利亚多利德溘然长逝，至死都坚信自己到达的是亚洲的边缘。" }
+        ];
+
+        // 动态构建更高级的多维度物理 DOM 结构
+        function buildDOMStructures() {
+            const stage = document.getElementById('stage');
+            stage.innerHTML = '';
+            starCatalog.forEach(star => {
+                stage.insertAdjacentHTML('beforeend', `
+                    <div class="celestial-entity pos-hidden" id="node-${star.id}">
+                        <div class="star-name">${star.name}</div>
+                        
+                        <div class="star-meta-container">
+                            <div class="meta-item">
+                                <span class="meta-value">${star.eng}</span>
+                            </div>
+                            <div class="meta-divider">|</div>
+                            <div class="meta-item">
+                                <span class="meta-value">${star.distance} LY</span>
+                            </div>
+                            <div class="meta-divider">|</div>
+                            <div class="meta-item">
+                                <span class="meta-value" id="angle-${star.id}">0.00°</span>
+                            </div>
+                        </div>
+                        
+                        <div class="history-narrative" id="narrative-${star.id}"></div>
+                    </div>
+                `);
+            });
+        }
+        buildDOMStructures(); // 已精简去除冗余的重复执行调用
+
+        // 1. 初始化全局变量与加载状态开关
+        let userLat = null;  
+        let userLon = null; 
+        let isLocationLoaded = false; 
+
+        // 打字机动画控制核心全局状态
+        let lastPrimaryId = null;
+        let currentTypingInterval = null;
+
+        // 2. 异步获取当前真实位置
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    userLat = position.coords.latitude;
+                    userLon = position.coords.longitude;
+                    isLocationLoaded = true; 
+                    console.log("真实地理位置获取成功:", userLat, userLon);
+                },
+                (error) => {
+                    console.warn("无法获取当前位置，启用兜底基准坐标 (北京):", error);
+                    userLat = 39.9042;
+                    userLon = 116.4074;
+                    isLocationLoaded = true; 
+                }
+            );
+        } else {
+            userLat = 39.9042;
+            userLon = 116.4074;
+            isLocationLoaded = true;
+        }
+
+        const slider = document.getElementById('shuttle-slider');
+        const resetBtn = document.getElementById('reset-btn');
+        let timeVelocityFactor = 0;
+        let virtualTimeAccumulator = 0;
+
+        slider.addEventListener('input', (e) => {
+            let val = parseInt(e.target.value);
+
+            const snapThreshold = 8;
+            if (Math.abs(val) < snapThreshold) {
+                val = 0;
+                e.target.value = 0;
+            }
+
+            timeVelocityFactor = Math.sign(val) * Math.pow(Math.abs(val) / 100, 3) * 450000;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            slider.value = 0; timeVelocityFactor = 0; virtualTimeAccumulator = 0;
+        });
+
+        // 专为当前最相近天体编写的纯净打字机函数
+        function triggerTypewriterEffect(starId, text) {
+            // 清理上一轮未完成的打字计时器
+            if (currentTypingInterval) clearInterval(currentTypingInterval);
+            
+            // 确保所有的叙述文本框被彻底还原清空
+            starCatalog.forEach(s => {
+                const el = document.getElementById(`narrative-${s.id}`);
+                if (el) el.innerText = '';
+            });
+
+            const targetEl = document.getElementById(`narrative-${starId}`);
+            if (!targetEl) return;
+
+            let charIndex = 0;
+            targetEl.innerText = ''; // 清空当前目标文字
+
+            // 开启独立字符步进打字注入
+            currentTypingInterval = setInterval(() => {
+                if (charIndex < text.length) {
+                    targetEl.innerText += text.charAt(charIndex);
+                    charIndex++;
+                } else {
+                    clearInterval(currentTypingInterval);
+                    currentTypingInterval = null;
+                }
+            }, 35); // 35ms 步进值，体感极其舒适且高效
+        }
+
+        function solveTrueZenith() {
+            if (!isLocationLoaded) {
+                document.getElementById('hud-geo').innerText = "正在获取当前位置…";
+                document.getElementById('hud-time').innerText = "CALIBRATING TIME…";
+                return; 
+            }
+
+            if (timeVelocityFactor !== 0) virtualTimeAccumulator += timeVelocityFactor;
+
+            const now = new Date(Date.now() + virtualTimeAccumulator);
+            
+            const latRef = userLat >= 0 ? 'N' : 'S'; const lonRef = userLon >= 0 ? 'E' : 'W';
+            const datePart = now.toISOString().substring(0, 10);
+            const timePart = now.toISOString().substring(11, 19);
+
+            document.getElementById('hud-geo').innerText = `${Math.abs(userLat).toFixed(4)}°${latRef} · ${Math.abs(userLon).toFixed(4)}°${lonRef}`;
+            document.getElementById('hud-time').innerText = `${datePart} ${timePart} UTC`;
+
+            // 采用基于 J2000.0 世纪历元的高精度格林尼治平恒星时 (GMST) 计算法
+            const j2000 = new Date(Date.UTC(2000, 0, 1, 12, 0, 0));
+            const daysSinceJ2000 = (now - j2000) / (1000 * 60 * 60 * 24);
+            
+            let gst = (18.697374558 + 24.06570982441908 * daysSinceJ2000) % 24;
+            if (gst < 0) gst += 24; // 确保恒星时为正值
+            
+            const lst = (gst + userLon / 15 + 24) % 24;
+
+            let computed = starCatalog.map(star => {
+                let ha = Math.abs(lst - star.ra) * 15;
+                if (ha > 180) ha = 360 - ha;
+                const rLat = userLat * Math.PI / 180; const rDec = star.dec * Math.PI / 180; const rHA = ha * Math.PI / 180;
+                let cosZ = Math.sin(rLat)*Math.sin(rDec) + Math.cos(rLat)*Math.cos(rDec)*Math.cos(rHA);
+                return { id: star.id, zDist: Math.acos(Math.max(-1, Math.min(1, cosZ))) * 180 / Math.PI };
+            });
+
+            computed.sort((a, b) => a.zDist - b.zDist);
+            const primaryId = computed[0].id;
+            const secondaryId = computed[1].id;
+
+            // 当夹角最小的头顶核心天体发生变动时，执行且仅执行一次打字机逻辑
+            if (primaryId !== lastPrimaryId) {
+                lastPrimaryId = primaryId;
+                const primaryStar = starCatalog.find(s => s.id === primaryId);
+                if (primaryStar) {
+                    triggerTypewriterEffect(primaryId, primaryStar.context);
+                }
+            }
+
+            starCatalog.forEach(star => {
+                const el = document.getElementById(`node-${star.id}`);
+                if (!el) return;
+                const match = computed.find(c => c.id === star.id);
+                
+                // 动态实时更新特定 DOM 里的夹角参数
+                const angleEl = document.getElementById(`angle-${star.id}`);
+                if (angleEl) angleEl.innerText = `${match.zDist.toFixed(2)}°`;
+                
+                if (star.id === primaryId) {
+                    el.className = "celestial-entity pos-primary";
+                    el.style.transition = ""; 
+                } else if (star.id === secondaryId) {
+                    el.className = "celestial-entity pos-secondary";
+                    el.style.transition = ""; 
+                } else {
+                    const curIndex = computed.findIndex(c => c.id === star.id);
+                    el.className = curIndex > 1 ? "celestial-entity pos-hidden" : "celestial-entity pos-hidden-top";
+                    
+                    if (timeVelocityFactor !== 0) {
+                        el.style.transition = "none";
+                    } else {
+                        el.style.transition = "";
+                    }
+                }
+            });
+        }
+
+        function loop() {
+            solveTrueZenith();
+            drawEvolvingStars();
+            requestAnimationFrame(loop);
+        }
+
+        function toggleModal(show) {
+            document.getElementById('help-modal').className = show ? "modal-overlay active" : "modal-overlay";
+        }
+
+        requestAnimationFrame(loop);
+    </script>
+</body>
+</html>
