@@ -1,495 +1,495 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE ZENITH CONVERGENCE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ZENITH CONVERGENCE</title>
+    
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:300,400,500|noto-serif-sc:300,400" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=inter:300,400,500|noto-serif-sc:300,400" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #000000;
+            --text-pure: #ffffff;
+            --text-macro: #555555;
+            --text-micro: #1a1a1a;
+            
+            /* 更新高级第三方字体变量，兼顾原生系统降级 */
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            
+            --glass-bg: rgba(255, 255, 255, 0.015);
+            --glass-border: rgba(255, 255, 255, 0.04);
+        }
 
-<style>
-:root {
---bg-base: #000000;
---text-pure: #ffffff;
---text-macro: #555555;
---text-micro: #1a1a1a;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* 更新高级第三方字体变量，兼顾原生系统降级 */
---font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
---font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
---font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-pure);
+            font-family: var(--font-sans);
+            height: 100vh; width: 100vw; overflow: hidden;
+            display: flex; flex-direction: column;
+            justify-content: space-between; align-items: center;
+            position: relative;
+        }
 
---glass-bg: rgba(255, 255, 255, 0.015);
---glass-border: rgba(255, 255, 255, 0.04);
-}
+        /* 全向散射慢速演化群星画布 */
+        #starfield {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
 
-* { box-sizing: border-box; margin: 0; padding: 0;}
+        /* 顶部控制台 */
+        header {
+            margin-top: 40px;
+            background: var(--glass-bg); 
+            border: 1px solid var(--glass-border);
+            border-radius: 24px; 
+            padding: 18px 40px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px; 
+            backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
 
-body {
-background-color: var(--bg-base);
-color: var(--text-pure);
-font-family: var(--font-sans);
-height: 100vh; width: 100vw; overflow: hidden;
-display: flex; flex-direction: column;
-justify-content: space-between; align-items: center;
-position: relative;
-}
+        .header-block {
+            display: flex;
+            align-items: center;
+        }
 
-/* 全向散射慢速演化群星画布 */
-#starfield {
-position: absolute;
-top: 0; left: 0; width: 100%; height: 100%;
-z-index: 0; pointer-events: none;
-}
+        /* 带有三维流光光学拖影的高级感标题 */
+        .brand {
+            font-family: var(--font-sans); font-size: 15px; font-weight: 300; letter-spacing: 8px; text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 
+                0 0 6px rgba(255, 255, 255, 0.7),
+                -4px 0 10px rgba(255, 255, 255, 0.4),
+                4px 0 10px rgba(255, 255, 255, 0.4);
+            opacity: 0.95;
+        }
 
-/* 顶部控制台 */
-header {
-margin-top: 40px;
-background: var(--glass-bg);
-border: 1px solid var(--glass-border);
-border-radius: 24px;
-padding: 18px 40px;
-display: flex;
-justify-content: center;
-align-items: center;
-gap: 80px;
-backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
-box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-position: relative;
-z-index: 10;
-}
+        /* 核心无级时间控制面板 */
+        .shuttle-panel {
+            display: flex; align-items: center; gap: 15px;
+            font-size: 14px; color: var(--text-macro); letter-spacing: 1.5px;
+        }
+        
+        .shuttle-btn-left, .reset-icon-btn {
+            width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+        }
 
-.header-block {
-display: flex;
-align-items: center;
-}
+        .shuttle-panel input[type="range"] {
+            -webkit-appearance: none; width: 120px; height: 1px;
+            background: rgba(255, 255, 255, 0.12); outline: none; cursor: ew-resize;
+        }
+        
+        .shuttle-panel input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; 
+            width: 12px;                  
+            height: 12px; 
+            border-radius: 50%;           
+            background: #ffffff;
+            cursor: ew-resize;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5); 
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        
+        .shuttle-panel input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
 
-/* 带有三维流光光学拖影的高级感标题 */
-.brand {
-font-family: var(--font-sans); font-size: 15px; font-weight: 300; letter-spacing: 8px; text-transform: uppercase;
-white-space: nowrap;
-text-shadow:
-0 0 6px rgba(255, 255, 255, 0.7),
--4px 0 10px rgba(255, 255, 255, 0.4),
-4px 0 10px rgba(255, 255, 255, 0.4);
-opacity: 0.95;
-}
+        .reset-icon-btn {
+            cursor: pointer; border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            fill: var(--text-macro);
+        }
+        .reset-icon-btn:hover {
+            fill: #ffffff; border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.02);
+        }
 
-/* 核心无级时间控制面板 */
-.shuttle-panel {
-display: flex; align-items: center; gap: 15px;
-font-size: 14px; color: var(--text-macro); letter-spacing: 1.5px;
-}
+        /* 右侧发光遥测控制流 */
+        .telemetry-container {
+            display: flex; align-items: center; gap: 30px;
+        }
 
-.shuttle-btn-left,.reset-icon-btn {
-width: 24px; height: 24px;
-display: flex; align-items: center; justify-content: center;
-}
+        .telemetry-block {
+            display: flex; flex-direction: column; gap: 4px; text-align: left;
+            font-family: var(--font-mono); 
+            font-size: 12px; color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .telemetry-line { white-space: nowrap; }
 
-.shuttle-panel input[type="range"] {
--webkit-appearance: none; width: 120px; height: 1px;
-background: rgba(255, 255, 255, 0.12); outline: none; cursor: ew-resize;
-}
+        /* 全局独立右下角悬浮触发按钮 */
+        .help-trigger {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+            font-size: 13px; cursor: pointer; color: rgba(255, 255, 255, 0.6); 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        .help-trigger:hover { 
+            color: var(--text-pure); 
+            border-color: rgba(255, 255, 255, 0.4); 
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.05);
+        }
 
-.shuttle-panel input[type="range"]::-webkit-slider-thumb {
--webkit-appearance: none;
-width: 12px;
-height: 12px;
-border-radius: 50%;
-background: #ffffff;
-cursor: ew-resize;
-box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
+        /* 核心舞台视口层 */
+        .stage-container {
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 1; pointer-events: none;
+        }
 
-.shuttle-panel input[type="range"]::-webkit-slider-thumb:hover {
-transform: scale(1.25);
-}
+        /* 物理缓动轮盘 */
+        .celestial-entity {
+            position: absolute; left: 50%; top: 50%; width: 100%; max-width: 1200px;
+            text-align: center; display: flex; flex-direction: column; align-items: center;
+            transform-origin: center center;
+            transition: 
+                transform 1.4s cubic-bezier(0.25, 1, 0.4, 1),
+                opacity 1.4s cubic-bezier(0.25, 1, 0.4, 1),
+                filter 1.4s cubic-bezier(0.25, 1, 0.4, 1);
+            will-change: transform, opacity, filter;
+        }
 
-.reset-icon-btn {
-cursor: pointer; border-radius: 50%;
-border: 1px solid rgba(255, 255, 255, 0.04);
-transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-fill: var(--text-macro);
-}
-.reset-icon-btn:hover {
-fill: #ffffff; border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.02);
-}
+        .star-name {
+            font-family: var(--font-serif); font-size: 86px; font-weight: 300; letter-spacing: 14px; margin-bottom: 8px;
+        }
 
-/* 右侧发光遥测控制流 */
-.telemetry-container {
-display: flex; align-items: center; gap: 30px;
-}
+        /* 【优化】全新高级感多维度物理遥测面板 */
+        .star-meta-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 10px rgba(255, 255, 255, 0.01);
+        }
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+        }
+        .meta-label {
+            color: var(--text-macro);
+            font-size: 9px;
+            margin-right: 6px;
+            font-weight: 400;
+        }
+        .meta-value {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+        }
+        .meta-divider {
+            color: rgba(255, 255, 255, 0.08);
+            font-weight: 200;
+        }
 
-.telemetry-block {
-display: flex; flex-direction: column; gap: 4px; text-align: left;
-font-family: var(--font-mono);
-font-size: 12px; color: rgba(255, 255, 255, 0.85);
-letter-spacing: 1px;
-text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-}
-.telemetry-line { white-space: nowrap;}
+        /* 【优化】打破截断，拥抱优雅的多行自适应文本 */
+        .history-narrative {
+            font-family: var(--font-serif); font-size: 15px; font-weight: 300; color: var(--text-macro);
+            width: 100%; max-width: 850px; letter-spacing: 2.5px;
+            white-space: normal; 
+            text-align: center;
+            line-height: 2.0;
+            min-height: 4em; /* 预留打字机高度防止视图发生高度抖动 */
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
 
-/* 全局独立右下角悬浮触发按钮 */
-.help-trigger {
-position: fixed;
-bottom: 40px;
-right: 40px;
-z-index: 100;
-font-size: 13px; cursor: pointer; color: rgba(255, 255, 255, 0.6);
-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%;
-background: rgba(0, 0, 0, 0.2);
-backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
-.help-trigger:hover {
-color: var(--text-pure);
-border-color: rgba(255, 255, 255, 0.4);
-background: rgba(255, 255, 255, 0.05);
-transform: scale(1.05);
-}
+        /* 视口高度提升至黄金分割点 -62% */
+        .pos-primary {
+            top: 50%; transform: translate3d(-50%, -62%, 0) scale(1); opacity: 1; filter: blur(0px); z-index: 5;
+            visibility: visible;
+        }
+        .pos-primary .history-narrative { color: rgba(255, 255, 255, 0.85); opacity: 1; }
 
-/* 核心舞台视口层 */
-.stage-container {
-position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
-z-index: 1; pointer-events: none;
-}
+        /* 次顺位天体：稳定在下方 250px 轨道，加大主次天体间距 */
+        .pos-secondary {
+            top: 50%; transform: translate3d(-50%, calc(-62% + 250px), 0) scale(0.70);
+            opacity: 0.45; filter: blur(1.5px); z-index: 2;
+            visibility: visible;
+        }
 
-/* 物理缓动轮盘 */
-.celestial-entity {
-position: absolute; left: 50%; top: 50%; width: 100%; max-width: 1200px;
-text-align: center; display: flex; flex-direction: column; align-items: center;
-transform-origin: center center;
-transition:
-transform 1.4s cubic-bezier(0.25, 1, 0.4, 1),
-opacity 1.4s cubic-bezier(0.25, 1, 0.4, 1),
-filter 1.4s cubic-bezier(0.25, 1, 0.4, 1);
-will-change: transform, opacity, filter;
-}
+        /* 处于底部的隐藏天体 */
+        .pos-hidden { 
+            top: 50%; transform: translate3d(-50%, calc(190px), 0) scale(0.4); opacity: 0; filter: blur(20px); z-index: 1; 
+            visibility: hidden;
+        }
+        
+        /* 让离场天体在中心原位平滑淡出退焦 */
+        .pos-hidden-top {
+            top: 50%; 
+            transform: translate3d(-50%, -62%, 0) scale(0.85); 
+            opacity: 0; 
+            filter: blur(20px); 
+            z-index: 1;
+            visibility: hidden;
+        }
 
-.star-name {
-font-family: var(--font-serif); font-size: 86px; font-weight: 300; letter-spacing: 14px; margin-bottom: 8px;
-}
+        /* 高对比度文学化说明弹出窗口层 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
-/* 全新高级感多维度物理遥测面板 */
-.star-meta-container {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 24px;
-font-family: var(--font-sans);
-font-size: 11px;
-letter-spacing: 2px;
-text-transform: uppercase;
-margin-bottom: 30px;
-padding: 6px 16px;
-background: rgba(255, 255, 255, 0.02);
-border-radius: 30px;
-border: 1px solid rgba(255, 255, 255, 0.03);
-box-shadow: inset 0 1px 10px rgba(255, 255, 255, 0.01);
-}
-.meta-item {
-display: inline-flex;
-align-items: center;
-}
-.meta-label {
-color: var(--text-macro);
-font-size: 9px;
-margin-right: 6px;
-font-weight: 400;
-}
-.meta-value {
-color: rgba(255, 255, 255, 0.85);
-font-weight: 400;
-}
-.meta-divider {
-color: rgba(255, 255, 255, 0.08);
-font-weight: 200;
-}
+        .modal-content {
+            background: rgba(10, 10, 10, 0.85); border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 50px 40px; max-width: 600px; width: 90%; text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            max-height: 82vh; overflow-y: auto; 
+        }
+        .modal-content h2 { font-family: var(--font-sans); font-size: 15px; letter-spacing: 6px; margin-bottom: 30px; font-weight: 400; color: #fff; text-transform: uppercase; }
+        .modal-content p { 
+            font-family: var(--font-serif); font-size: 14px; color: rgba(255, 255, 255, 0.82); 
+            line-height: 2.1; letter-spacing: 1.5px; margin-bottom: 20px; text-align: justify; 
+        }
+        
+        .modal-close {
+            margin-top: 25px; background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-pure); padding: 9px 28px; border-radius: 20px; cursor: pointer; font-size: 11px; letter-spacing: 2px; transition: all 0.3s;
+        }
+        .modal-close:hover { background: #fff; color: #000; }
 
-/* 打破截断，拥抱优雅的多行自适应文本 */
-.history-narrative {
-font-family: var(--font-serif); font-size: 15px; font-weight: 300; color: var(--text-macro);
-width: 100%; max-width: 850px; letter-spacing: 2.5px;
-white-space: normal;
-text-align: center;
-line-height: 2.0;
-min-height: 4em; /* 预留打字机高度防止视图发生高度抖动 */
-opacity: 0;
-transition: opacity 0.5s ease;
-}
+        footer {
+            margin-bottom: 40px; font-size: 11px; font-weight: 300; letter-spacing: 5px;
+            color: rgba(255, 255, 255, 0.75); text-shadow: 0 0 8px rgba(255, 255, 255, 0.15); z-index: 10;
+        }
 
-/* 视口高度提升至黄金分割点 -62% */
-.pos-primary {
-top: 50%; transform: translate3d(-50%, -62%, 0) scale(1); opacity: 1; filter: blur(0px); z-index: 5;
-visibility: visible;
-}
-.pos-primary.history-narrative { color: rgba(255, 255, 255, 0.85); opacity: 1;}
+        /* 移动端弹性自重组 */
+        @media (max-width: 768px) {
+            header {
+                width: calc(100% - 32px); padding: 16px 22px; margin-top: 20px;
+                flex-direction: column; gap: 14px; border-radius: 16px;
+                background: var(--glass-bg); 
+            }
+            .brand { font-size: 12px; letter-spacing: 5px; color: var(--text-pure); }
+            
+            .shuttle-panel input[type="range"] { 
+                width: 200px; 
+                height: 24px;         
+                touch-action: none;   
+                -webkit-appearance: none;
+                background: transparent; 
+            }
+            
+            .shuttle-panel input[type="range"]::-webkit-slider-runnable-track {
+                height: 1px;
+                background: rgba(255, 255, 255, 0.2);
+            }
 
-/* 次顺位天体：稳定在下方 250px 轨道，加大主次天体间距 */
-.pos-secondary {
-top: 50%; transform: translate3d(-50%, calc(-62% + 250px), 0) scale(0.70);
-opacity: 0.45; filter: blur(1.5px); z-index: 2;
-visibility: visible;
-}
+            .shuttle-panel input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 18px; 
+                height: 18px; 
+                border-radius: 50%;   
+                background: #ffffff;
+                cursor: pointer;
+                margin-top: -8px;     
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); 
+            }
+            
+            .shuttle-panel input[type="range"]::-moz-range-thumb {
+                width: 18px; 
+                height: 18px; 
+                border-radius: 50%;
+                background: #ffffff;
+                cursor: pointer;
+                border: none;
+            }
+            
+            .telemetry-container { flex-direction: column; gap: 10px; }
+            .telemetry-block { text-align: center; font-size: 11px; gap: 3px; color: rgba(255, 255, 255, 0.85); }
+            
+            .help-trigger {
+                bottom: 25px; right: 25px;
+                width: 38px; height: 38px; font-size: 15px;
+                background: rgba(15, 15, 15, 0.7);
+                border-color: rgba(255, 255, 255, 0.25);
+                color: #fff;
+            }
 
-/* 处于底部的隐藏天体 */
-.pos-hidden {
-top: 50%; transform: translate3d(-50%, calc(190px), 0) scale(0.4); opacity: 0; filter: blur(20px); z-index: 1;
-visibility: hidden;
-}
+            .star-name { font-size: 46px; letter-spacing: 6px; margin-bottom: 10px; color: var(--text-pure); }
+            
+            /* 移动端星空面板自适应紧凑排版 */
+            .star-meta-container { 
+                gap: 12px; 
+                padding: 4px 12px; 
+                margin-bottom: 20px;
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+            .meta-label { margin-right: 2px; font-size: 8px; }
 
-/* 让离场天体在中心原位平滑淡出退焦 */
-.pos-hidden-top {
-top: 50%;
-transform: translate3d(-50%, -62%, 0) scale(0.85);
-opacity: 0;
-filter: blur(20px);
-z-index: 1;
-visibility: hidden;
-}
-
-/* 高对比度文学化说明弹出窗口层 */
-.modal-overlay {
-position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-z-index: 100; display: flex; align-items: center; justify-content: center;
-opacity: 0; pointer-events: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.modal-overlay.active { opacity: 1; pointer-events: auto;}
-
-.modal-content {
-background: rgba(10, 10, 10, 0.85); border: 1px solid var(--glass-border);
-border-radius: 24px; padding: 50px 40px; max-width: 600px; width: 90%; text-align: center;
-box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-max-height: 82vh; overflow-y: auto;
-}
-.modal-content h2 { font-family: var(--font-sans); font-size: 15px; letter-spacing: 6px; margin-bottom: 30px; font-weight: 400; color: #fff; text-transform: uppercase;}
-.modal-content p {
-font-family: var(--font-serif); font-size: 14px; color: rgba(255, 255, 255, 0.82);
-line-height: 2.1; letter-spacing: 1.5px; margin-bottom: 20px; text-align: justify;
-}
-
-.modal-close {
-margin-top: 25px; background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-pure); padding: 9px 28px; border-radius: 20px; cursor: pointer; font-size: 11px; letter-spacing: 2px; transition: all 0.3s;
-}
-.modal-close:hover { background: #fff; color: #000;}
-
-footer {
-margin-bottom: 40px; font-size: 11px; font-weight: 300; letter-spacing: 5px;
-color: rgba(255, 255, 255, 0.75); text-shadow: 0 0 8px rgba(255, 255, 255, 0.15); z-index: 10;
-}
-
-/* 移动端弹性自重组 */
-@media (max-width: 768px) {
-header {
-width: calc(100% - 32px); padding: 16px 22px; margin-top: 20px;
-flex-direction: column; gap: 14px; border-radius: 16px;
-background: var(--glass-bg);
-}
-.brand { font-size: 12px; letter-spacing: 5px; color: var(--text-pure);}
-
-.shuttle-panel input[type="range"] {
-width: 200px;
-height: 24px;
-touch-action: none;
--webkit-appearance: none;
-background: transparent;
-}
-
-.shuttle-panel input[type="range"]::-webkit-slider-runnable-track {
-height: 1px;
-background: rgba(255, 255, 255, 0.2);
-}
-
-.shuttle-panel input[type="range"]::-webkit-slider-thumb {
--webkit-appearance: none;
-width: 18px;
-height: 18px;
-border-radius: 50%;
-background: #ffffff;
-cursor: pointer;
-margin-top: -8px;
-box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-
-.shuttle-panel input[type="range"]::-moz-range-thumb {
-width: 18px;
-height: 18px;
-border-radius: 50%;
-background: #ffffff;
-cursor: pointer;
-border: none;
-}
-
-.telemetry-container { flex-direction: column; gap: 10px;}
-.telemetry-block { text-align: center; font-size: 11px; gap: 3px; color: rgba(255, 255, 255, 0.85);}
-
-.help-trigger {
-bottom: 25px; right: 25px;
-width: 38px; height: 38px; font-size: 15px;
-background: rgba(15, 15, 15, 0.7);
-border-color: rgba(255, 255, 255, 0.25);
-color: #fff;
-}
-
-.star-name { font-size: 46px; letter-spacing: 6px; margin-bottom: 10px; color: var(--text-pure);}
-
-/* 移动端星空面板自适应紧凑排版 */
-.star-meta-container {
-gap: 12px;
-padding: 4px 12px;
-margin-bottom: 20px;
-font-size: 10px;
-letter-spacing: 1px;
-}
-.meta-label { margin-right: 2px; font-size: 8px;}
-
-.history-narrative {
-font-size: 13px; max-width: 88%;
-line-height: 1.8;
-min-height: 5.5em; /* 确保移动端换行时不会把UI组件挤出安全区 */
-}
-
-.modal-content {
-padding: 24px 20px;
-width: 94%;
-max-height: 92vh;
-}
-.modal-content h2 { margin-bottom: 15px;}
-.modal-content p {
-font-size: 12.5px;
-line-height: 1.8;
-margin-bottom: 12px;
-}
-.modal-close { margin-top: 15px;}
-footer { margin-bottom: 25px; color: rgba(255, 255, 255, 0.75);}
-}
-</style>
+            .history-narrative {
+                font-size: 13px; max-width: 88%;
+                line-height: 1.8;
+                min-height: 5.5em; /* 确保移动端换行时不会把UI组件挤出安全区 */
+            }
+            
+            .modal-content {
+                padding: 24px 20px;       
+                width: 94%;               
+                max-height: 92vh;         
+            }
+            .modal-content h2 { margin-bottom: 15px; }
+            .modal-content p {
+                font-size: 12.5px;        
+                line-height: 1.8;         
+                margin-bottom: 12px;      
+            }
+            .modal-close { margin-top: 15px; }
+            footer { margin-bottom: 25px; color: rgba(255, 255, 255, 0.75); }
+        }
+    </style>
 </head>
 <body>
 
-<canvas id="starfield"></canvas>
+    <canvas id="starfield"></canvas>
 
-<header>
-<div class="header-block">
-<div class="brand">THE ZENITH CONVERGENCE</div>
-</div>
+    <header>
+        <div class="header-block">
+            <div class="brand">THE ZENITH CONVERGENCE</div>
+        </div>
 
-<div class="header-block">
-<div class="shuttle-panel">
-<div class="shuttle-btn-left">
-<svg viewBox="0 0 24 24" width="15" height="15" fill="var(--text-macro)">
-<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-</svg>
-</div>
-<input type="range" id="shuttle-slider" min="-100" max="100" value="0">
-<div class="reset-icon-btn" id="reset-btn" title="重置时间">
-<svg viewBox="0 0 24 24" width="13" height="13">
-<path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
-</svg>
-</div>
-</div>
-</div>
+        <div class="header-block">
+            <div class="shuttle-panel">
+                <div class="shuttle-btn-left">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="var(--text-macro)">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                </div>
+                <input type="range" id="shuttle-slider" min="-100" max="100" value="0">
+                <div class="reset-icon-btn" id="reset-btn" title="重置时间">
+                    <svg viewBox="0 0 24 24" width="13" height="13">
+                        <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
 
-<div class="header-block telemetry-container">
-<div class="telemetry-block">
-<div class="telemetry-line" id="hud-geo">00.0000°N · 00.0000°E</div>
-<div class="telemetry-line" id="hud-time">0000-00-00 00:00:00 UTC</div>
-</div>
-</div>
-</header>
+        <div class="header-block telemetry-container">
+            <div class="telemetry-block">
+                <div class="telemetry-line" id="hud-geo">00.0000°N · 00.0000°E</div>
+                <div class="telemetry-line" id="hud-time">0000-00-00 00:00:00 UTC</div>
+            </div>
+        </div>
+    </header>
 
-<div class="help-trigger" onclick="toggleModal(true)">?</div>
+    <div class="help-trigger" onclick="toggleModal(true)">?</div>
 
-<div class="stage-container" id="stage"></div>
+    <div class="stage-container" id="stage"></div>
 
-<footer>@CC</footer>
+    <footer>@CC</footer>
 
-<div id="help-modal" class="modal-overlay" onclick="toggleModal(false)">
-<div class="modal-content" onclick="event.stopPropagation()">
-<h2>THE ZENITH CONVERGENCE</h2>
-<p>欢迎你，旅行者。这是一个能帮你找到此刻正悬在头顶那颗天体的小程序。它会获取你的经纬度与当前的精确时间，然后为你算出一片只属于你的星空。</p>
-<p>屏幕正中央那个醒目的名字，就是当下离你天顶最近的天体。紧随其后的一行小字里，依次陈列着它的中英文名称、它与地球之间以光年为尺度的遥远距离，以及此刻它偏离你正上方的夹角。而在它下方，那个略显模糊的名字，是距离你稍远，也许会在下一刻与你相遇的那一颗。</p>
-<p>如果你好奇过去或未来的头顶是怎样一片星空，可以拨动顶部的那个时间滑块——向左是过去，向右是未来。你会发现，随着指尖的滑动，群星的位置与信息也在悄然流转，每颗天体的距离和夹角都在实时更替。想回到此刻也很简单，只需点击重置按钮，时钟就会立刻带你回到现在的这一秒。</p>
-<p>天体下方的那段文字，讲述的是抵达你眼中的这束星光出发那一刻，地球上正在发生的故事。希望在这个孤独的星球上，你能感受到来自遥远宇宙的一点陪伴。</p>
-<button class="modal-close" onclick="toggleModal(false)">RETURN</button>
-</div>
-</div>
+    <div id="help-modal" class="modal-overlay" onclick="toggleModal(false)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2>THE ZENITH CONVERGENCE</h2>
+            <p>欢迎你，旅行者。这是一个能帮你找到此刻正悬在头顶那颗天体的小程序。它会获取你的经纬度与当前的精确时间，然后为你算出一片只属于你的星空。</p>
+            <p>屏幕正中央那个醒目的名字，就是当下离你天顶最近的天体。紧随其后的一行小字里，依次陈列着它的中英文名称、它与地球之间以光年为尺度的遥远距离，以及此刻它偏离你正上方的夹角。而在它下方，那个略显模糊的名字，是距离你稍远，也许会在下一刻与你相遇的那一颗。</p>
+            <p>如果你好奇过去或未来的头顶是怎样一片星空，可以拨动顶部的那个时间滑块——向左是过去，向右是未来。你会发现，随着指尖的滑动，群星的位置与信息也在悄然流转，每颗天体的距离和夹角都在实时更替。想回到此刻也很简单，只需点击重置按钮，时钟就会立刻带你回到现在的这一秒。</p>
+            <p>天体下方的那段文字，讲述的是抵达你眼中的这束星光出发那一刻，地球上正在发生的故事。希望在这个孤独的星球上，你能感受到来自遥远宇宙的一点陪伴。</p>
+            <button class="modal-close" onclick="toggleModal(false)">RETURN</button>
+        </div>
+    </div>
 
-<script>
-// 慢速全向粒子流体系统
-const canvas = document.getElementById('starfield');
-const ctx = canvas.getContext('2d');
-let starCluster = [];
+    <script>
+        // 慢速全向粒子流体系统
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let starCluster = [];
 
-function resizeCanvas() {
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-starCluster = Array.from({ length: 40}, () => createParticle(true));
-}
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            starCluster = Array.from({ length: 40 }, () => createParticle(true));
+        }
 
-function createParticle(randomizeAge = false) {
-const moveAngle = Math.random() * Math.PI * 2;
-const velocity = Math.random() * 0.22 + 0.08;
+        function createParticle(randomizeAge = false) {
+            const moveAngle = Math.random() * Math.PI * 2; 
+            const velocity = Math.random() * 0.22 + 0.08; 
 
-return {
-x: Math.random() * canvas.width,
-y: Math.random() * canvas.height,
-vx: Math.cos(moveAngle) * velocity,
-vy: Math.sin(moveAngle) * velocity,
-age: randomizeAge? Math.random() * 1400: 0,
-maxAge: Math.random() * 1200 + 1000,
-maxRadius: Math.random() * 140 + 40,
-baseAlpha: Math.random() * 0.26 + 0.04
-};
-}
+            return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: Math.cos(moveAngle) * velocity,
+                vy: Math.sin(moveAngle) * velocity,
+                age: randomizeAge ? Math.random() * 1400 : 0,
+                maxAge: Math.random() * 1200 + 1000, 
+                maxRadius: Math.random() * 140 + 40,    
+                baseAlpha: Math.random() * 0.26 + 0.04  
+            };
+        }
 
-function drawEvolvingStars() {
-let nebula = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 10, canvas.width/2, canvas.height/2, canvas.width);
-nebula.addColorStop(0, '#050712'); nebula.addColorStop(1, '#000000');
-ctx.fillStyle = nebula; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        function drawEvolvingStars() {
+            let nebula = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 10, canvas.width/2, canvas.height/2, canvas.width);
+            nebula.addColorStop(0, '#050712'); nebula.addColorStop(1, '#000000');
+            ctx.fillStyle = nebula; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-ctx.globalCompositeOperation = 'screen';
+            ctx.globalCompositeOperation = 'screen';
 
-starCluster.forEach((p, idx) => {
-p.age += 1;
-let progress = p.age / p.maxAge;
+            starCluster.forEach((p, idx) => {
+                p.age += 1;
+                let progress = p.age / p.maxAge;
 
-if (progress > 1) {
-starCluster[idx] = createParticle(false);
-return;
-}
+                if (progress > 1) {
+                    starCluster[idx] = createParticle(false);
+                    return;
+                }
 
-p.x += p.vx; p.y += p.vy;
+                p.x += p.vx; p.y += p.vy;
 
-if (p.x < -200) p.x = canvas.width + 200;
-if (p.x > canvas.width + 200) p.x = -200;
-if (p.y < -200) p.y = canvas.height + 200;
-if (p.y > canvas.height + 200) p.y = -200;
+                if (p.x < -200) p.x = canvas.width + 200;
+                if (p.x > canvas.width + 200) p.x = -200;
+                if (p.y < -200) p.y = canvas.height + 200;
+                if (p.y > canvas.height + 200) p.y = -200;
 
-let currentRadius = 0.5 + Math.pow(progress, 6) * p.maxRadius;
-let alphaFactor = Math.sin(progress * Math.PI);
-let currentAlpha = p.baseAlpha * alphaFactor;
+                let currentRadius = 0.5 + Math.pow(progress, 6) * p.maxRadius;
+                let alphaFactor = Math.sin(progress * Math.PI);
+                let currentAlpha = p.baseAlpha * alphaFactor;
 
-let grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, currentRadius);
-grad.addColorStop(0, `rgba(255, 255, 255, ${currentAlpha})`);
-grad.addColorStop(0.4, `rgba(228, 238, 255, ${currentAlpha * 0.4})`);
-grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                let grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, currentRadius);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${currentAlpha})`);
+                grad.addColorStop(0.4, `rgba(228, 238, 255, ${currentAlpha * 0.4})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                
+                ctx.fillStyle = grad;
+                ctx.beginPath(); ctx.arc(p.x, p.y, currentRadius, 0, Math.PI*2); ctx.fill();
+            });
 
-ctx.fillStyle = grad;
-ctx.beginPath(); ctx.arc(p.x, p.y, currentRadius, 0, Math.PI*2); ctx.fill();
-});
+            ctx.globalCompositeOperation = 'source-over';
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-ctx.globalCompositeOperation = 'source-over';
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-// 星历库
-const starCatalog = [
+        // 星历库
+        const starCatalog = [
         { id: "vega", name: "织女星", eng: "Vega", distance: 25, ra: 18.62, dec: 38.78, context: "当那束光出发时，维基百科在互联网上正式上线，人类开始用开源的代码共同编纂一部永不完结的百科全书。" },
         { id: "arcturus", name: "大角星", eng: "Arcturus", distance: 37, ra: 14.26, dec: 19.17, context: "当那束光出发时，蒂姆·伯纳斯-李递交了关于万维网的最初提案，全球信息互联的宏伟序幕悄然拉开。" },
         { id: "capella", name: "五车二", eng: "Capella", distance: 43, ra: 5.27, dec: 46.00, context: "当那束光出发时，ARPANET全面切换到TCP/IP协议，现代互联网的真正基石在无声中奠定。" },
